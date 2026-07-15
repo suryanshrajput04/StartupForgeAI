@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StartupForgeAI - Agentic Startup Planning & Software Generation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for beautiful mock business analytics charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons for premium visual appearance -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Panel for Controls & Parameters -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-glow"></div>
+                    <i data-lucide="cpu" class="logo-icon animate-pulse"></i>
+                    <span class="logo-text">StartupForge<span>AI</span></span>
+                </div>
+                <p class="tagline">Multi-Agent Startup Engine</p>
+            </div>
+
+            <div class="control-section">
+                <label class="control-label" for="startup-idea">Startup Idea Pitch</label>
+                <textarea id="startup-idea" placeholder="Describe your startup idea... e.g., 'An online food delivery startup connecting organic local farms directly with urban consumers.'" rows="4">An online food delivery startup connecting local organic farms directly with urban households.</textarea>
+            </div>
+
+            <div class="control-group">
+                <div class="control-section">
+                    <label class="control-label" for="tech-stack">Target Tech Stack</label>
+                    <div class="custom-select">
+                        <select id="tech-stack">
+                            <option value="nextjs-supabase">Next.js + Supabase + Tailwind</option>
+                            <option value="react-nodejs">React + Node.js (Express) + PostgreSQL</option>
+                            <option value="vue-fastapi">Vue + FastAPI + MongoDB</option>
+                            <option value="html-vanilla">HTML5/CSS/JS + Firebase</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <label class="control-label" for="target-platform">Primary Target</label>
+                    <div class="custom-select">
+                        <select id="target-platform">
+                            <option value="web">Web Application</option>
+                            <option value="mobile">Mobile App (React Native)</option>
+                            <option value="cross-platform">SaaS (Desktop & Web)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <div class="flex-between">
+                    <label class="control-label">Agent Engine Speed</label>
+                    <span id="speed-val" class="badge">Normal</span>
+                </div>
+                <input type="range" id="agent-speed" min="1" max="3" value="2" class="slider">
+            </div>
+
+            <div class="action-section">
+                <button id="btn-launch" class="btn btn-primary btn-glow">
+                    <i data-lucide="play" class="btn-icon"></i>
+                    <span>Launch Agentic Run</span>
+                </button>
+                <button id="btn-reset" class="btn btn-secondary">
+                    <i data-lucide="rotate-ccw" class="btn-icon"></i>
+                    <span>Reset Workspace</span>
+                </button>
+            </div>
+
+            <div class="workspace-status">
+                <div class="status-indicator">
+                    <span class="pulse-dot idle" id="engine-dot"></span>
+                    <span id="engine-status-text">Engine: Idle</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="engine-progress"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Section: Pipeline Canvas -->
+            <section class="panel canvas-panel">
+                <div class="panel-header">
+                    <div class="panel-title-container">
+                        <i data-lucide="git-branch" class="panel-icon text-cyan"></i>
+                        <h2>Multi-Agent Pipeline</h2>
+                    </div>
+                    <span class="badge badge-outline" id="active-stage-label">Stage 0/8</span>
+                </div>
+                <div class="pipeline-canvas">
+                    <div class="pipeline-line-bg"></div>
+                    <div class="pipeline-line-fill" id="pipeline-progress-line"></div>
+                    
+                    <div class="pipeline-node active-node" data-stage="1" id="node-1">
+                        <div class="node-icon-wrapper">
+                            <i data-lucide="search" class="node-icon"></i>
+                        </div>
+                        <span class="node-label">Research</span>
+                    </div>
+                    <div class="pipeline-node" data-stage="2" id="node-2">
+                        <div class="node-icon-wrapper">
+                            <i data-lucide="lightbulb" class="node-icon"></i>
+                        </div>
+                        <span class="node-label">Plan</span>
+                    </div>
+                    <div class="pipeline-node" data-stage="3" id="node-3">
+                        <div class="node-icon-wrapper">
+                            <i data-lucide="dollar-sign" class="node-icon"></i>
+                        </div>
+                        <span class="node-label">Finance</span>
+                    </div>
+                    <div class="pipeline-node" data-stage="4" id="node-4">
+                        <div class="node-icon-wrapper">
+                            <i data-lucide="palette" class="node-icon"></i>
+                        </div>
+                        <span class="node-label">Branding</span>
+                    </div>
+                    <div class="pipeline-node" data-stage="5" id="node-5">
+                        <div class="node-icon-wrapper">
+                            <i data-lucide="layers" class="node-icon"></i>
+                        </div>
+                        <span class="node-label">Architecture</span>
+                    </div>
+                    <div class="pipeline-node" data-stage="6" id="node-6">
+                        <div class="node-icon-wrapper">
+                            <i data-lucide="code-xml" class="node-icon"></i>
+                        </div>
+                        <span class="node-label">Code Gen</span>
+                    </div>
+                    <div class="pipeline-node" data-stage="7" id="node-7">
+                        <div class="node-icon-wrapper">
+                            <i data-lucide="shield-check" class="node-icon"></i>
+                        </div>
+                        <span class="node-label">Tests</span>
+                    </div>
+                    <div class="pipeline-node" data-stage="8" id="node-8">
+                        <div class="node-icon-wrapper">
+                            <i data-lucide="rocket" class="node-icon"></i>
+                        </div>
+                        <span class="node-label">Deploy</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Middle Grid: Active Agents & Console -->
+            <div class="grid-middle">
+                <!-- Agent Cards Grid -->
+                <div class="panel agents-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-container">
+                            <i data-lucide="users" class="panel-icon text-violet"></i>
+                            <h2>Agent Roster</h2>
+                        </div>
+                    </div>
+                    <div class="agents-grid">
+                        <div class="agent-card" id="agent-1">
+                            <div class="agent-avatar research-avatar">📊</div>
+                            <div class="agent-info">
+                                <h3>Sybilla</h3>
+                                <p class="agent-role">Market Researcher</p>
+                                <span class="agent-status status-idle">Idle</span>
+                            </div>
+                        </div>
+                        <div class="agent-card" id="agent-2">
+                            <div class="agent-avatar plan-avatar">💡</div>
+                            <div class="agent-info">
+                                <h3>Vance</h3>
+                                <p class="agent-role">Business Planner</p>
+                                <span class="agent-status status-idle">Idle</span>
+                            </div>
+                        </div>
+                        <div class="agent-card" id="agent-3">
+                            <div class="agent-avatar finance-avatar">💰</div>
+                            <div class="agent-info">
+                                <h3>Finley</h3>
+                                <p class="agent-role">Financial Analyst</p>
+                                <span class="agent-status status-idle">Idle</span>
+                            </div>
+                        </div>
+                        <div class="agent-card" id="agent-4">
+                            <div class="agent-avatar brand-avatar">🎨</div>
+                            <div class="agent-info">
+                                <h3>Aura</h3>
+                                <p class="agent-role">Branding Specialist</p>
+                                <span class="agent-status status-idle">Idle</span>
+                            </div>
+                        </div>
+                        <div class="agent-card" id="agent-5">
+                            <div class="agent-avatar arch-avatar">🏗️</div>
+                            <div class="agent-info">
+                                <h3>Aria</h3>
+                                <p class="agent-role">Software Architect</p>
+                                <span class="agent-status status-idle">Idle</span>
+                            </div>
+                        </div>
+                        <div class="agent-card" id="agent-6">
+                            <div class="agent-avatar code-avatar">💻</div>
+                            <div class="agent-info">
+                                <h3>Devin</h3>
+                                <p class="agent-role">Software Engineer</p>
+                                <span class="agent-status status-idle">Idle</span>
+                            </div>
+                        </div>
+                        <div class="agent-card" id="agent-7">
+                            <div class="agent-avatar test-avatar">🧪</div>
+                            <div class="agent-info">
+                                <h3>Quinn</h3>
+                                <p class="agent-role">QA & Doc Engineer</p>
+                                <span class="agent-status status-idle">Idle</span>
+                            </div>
+                        </div>
+                        <div class="agent-card" id="agent-8">
+                            <div class="agent-avatar deploy-avatar">🚀</div>
+                            <div class="agent-info">
+                                <h3>Pierce</h3>
+                                <p class="agent-role">DevOps Specialist</p>
+                                <span class="agent-status status-idle">Idle</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Console Stream -->
+                <div class="panel console-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-container">
+                            <i data-lucide="terminal" class="panel-icon text-amber"></i>
+                            <h2>Agent Thought Stream</h2>
+                        </div>
+                        <button id="btn-clear-console" class="btn btn-text-icon" title="Clear Console">
+                            <i data-lucide="trash-2"></i>
+                        </button>
+                    </div>
+                    <div class="console-body" id="console-stream">
+                        <div class="console-line system-line">[SYSTEM] StartupForgeAI Orchestrator initialized. Enter a startup pitch and click "Launch Agentic Run" to begin generation.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Workspace: Deliverables, Code Editor & Chat -->
+            <div class="grid-bottom">
+                <!-- Tabbed deliverable explorer -->
+                <div class="panel deliverables-panel">
+                    <div class="panel-header flex-column-sm">
+                        <div class="tab-headers" id="workspace-tabs">
+                            <button class="tab-btn active" data-tab="tab-market">
+                                <i data-lucide="line-chart"></i>
+                                <span>Market & Strategy</span>
+                            </button>
+                            <button class="tab-btn" data-tab="tab-branding">
+                                <i data-lucide="sparkles"></i>
+                                <span>Branding Pack</span>
+                            </button>
+                            <button class="tab-btn" data-tab="tab-architecture">
+                                <i data-lucide="network"></i>
+                                <span>Architecture Spec</span>
+                            </button>
+                            <button class="tab-btn" data-tab="tab-code">
+                                <i data-lucide="code"></i>
+                                <span>Code Workspace</span>
+                            </button>
+                        </div>
+                        
+                        <button id="btn-download-bundle" class="btn btn-success btn-sm disabled" disabled>
+                            <i data-lucide="download"></i>
+                            <span>Download Package</span>
+                        </button>
+                    </div>
+                    
+                    <div class="tab-contents">
+                        <!-- Market & Strategy Tab -->
+                        <div class="tab-pane active" id="tab-market">
+                            <div class="tab-placeholder" id="market-placeholder">
+                                <i data-lucide="bar-chart-3" class="placeholder-icon"></i>
+                                <h3>No market analysis generated yet</h3>
+                                <p>Initiate the pipeline to orchestrate market research and competitive planning.</p>
+                            </div>
+                            <div class="deliverable-content hidden" id="market-content">
+                                <div class="analytics-grid">
+                                    <div class="analytics-card">
+                                        <h4>Estimated Target Market (TAM)</h4>
+                                        <div class="market-stat" id="market-tam">$0</div>
+                                    </div>
+                                    <div class="analytics-card">
+                                        <h4>Competitor Density</h4>
+                                        <div class="market-stat" id="market-density">Low</div>
+                                    </div>
+                                    <div class="analytics-card">
+                                        <h4>Expected Breakeven</h4>
+                                        <div class="market-stat" id="market-breakeven">N/A</div>
+                                    </div>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="financialChart"></canvas>
+                                </div>
+                                <div class="markdown-body" id="market-markdown"></div>
+                            </div>
+                        </div>
+
+                        <!-- Branding Pack Tab -->
+                        <div class="tab-pane" id="tab-branding">
+                            <div class="tab-placeholder" id="branding-placeholder">
+                                <i data-lucide="sparkle" class="placeholder-icon"></i>
+                                <h3>Branding details will appear here</h3>
+                                <p>Aura (Branding Specialist) will design taglines, brand naming options, and visual style kits.</p>
+                            </div>
+                            <div class="deliverable-content hidden" id="branding-content">
+                                <div class="branding-layout">
+                                    <div class="branding-card brand-identity-card">
+                                        <h3 class="card-section-title">Brand Identity Suggestions</h3>
+                                        <div class="brand-names-list" id="brand-names">
+                                            <!-- Dynamically filled -->
+                                        </div>
+                                    </div>
+                                    <div class="branding-card brand-visuals-card">
+                                        <h3 class="card-section-title">Color Palette & Typography</h3>
+                                        <div class="brand-swatches" id="brand-swatches">
+                                            <!-- Dynamically filled -->
+                                        </div>
+                                        <div class="typography-preview" id="brand-typography">
+                                            <!-- Dynamically filled -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="markdown-body" id="branding-markdown"></div>
+                            </div>
+                        </div>
+
+                        <!-- Architecture Spec Tab -->
+                        <div class="tab-pane" id="tab-architecture">
+                            <div class="tab-placeholder" id="architecture-placeholder">
+                                <i data-lucide="drafting-compass" class="placeholder-icon"></i>
+                                <h3>System design documentation</h3>
+                                <p>Aria (Software Architect) will outline data relationships, API boundaries, and deployment patterns.</p>
+                            </div>
+                            <div class="deliverable-content hidden" id="architecture-content">
+                                <div class="architecture-layout">
+                                    <div class="architecture-card db-schema-card">
+                                        <h3 class="card-section-title">Database Models</h3>
+                                        <div class="db-tables" id="db-tables">
+                                            <!-- Dynamically populated tables -->
+                                        </div>
+                                    </div>
+                                    <div class="architecture-card api-routes-card">
+                                        <h3 class="card-section-title">REST / GraphQL API Map</h3>
+                                        <div class="api-endpoints" id="api-endpoints">
+                                            <!-- Dynamically populated routes -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="markdown-body" id="architecture-markdown"></div>
+                            </div>
+                        </div>
+
+                        <!-- Code Workspace Tab -->
+                        <div class="tab-pane" id="tab-code">
+                            <div class="tab-placeholder" id="code-placeholder">
+                                <i data-lucide="braces" class="placeholder-icon"></i>
+                                <h3>Codebase Workspace</h3>
+                                <p>Devin, Quinn, and Pierce will construct your workspace files here once design completes.</p>
+                            </div>
+                            <div class="ide-container hidden" id="ide-workspace">
+                                <div class="ide-sidebar">
+                                    <div class="ide-sidebar-title">File Explorer</div>
+                                    <ul class="file-tree" id="file-explorer-tree">
+                                        <!-- Dynamically generated list -->
+                                    </ul>
+                                </div>
+                                <div class="ide-editor">
+                                    <div class="ide-editor-header">
+                                        <span id="current-filename" class="file-name">index.js</span>
+                                        <button class="btn btn-icon btn-text" id="btn-copy-code" title="Copy Content">
+                                            <i data-lucide="copy"></i>
+                                        </button>
+                                    </div>
+                                    <pre class="ide-code"><code id="code-display" class="language-js">// Code output loading...</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Copilot Chat -->
+                <div class="panel chat-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-container">
+                            <i data-lucide="message-square" class="panel-icon text-pink"></i>
+                            <h2>Orchestration Co-Pilot</h2>
+                        </div>
+                    </div>
+                    <div class="chat-body" id="chat-messages">
+                        <div class="chat-message chat-agent">
+                            <div class="message-sender">💡 Director Agent</div>
+                            <div class="message-text">Hello! I am your primary Orchestrator. Provide your startup idea in the sidebar and configure your parameters. I will align our 8 specialist agents to formulate your business model and code base. How can I help refine your idea today?</div>
+                        </div>
+                    </div>
+                    <div class="chat-footer">
+                        <input type="text" id="chat-input" placeholder="Ask to refine strategy, adjust budget, or change stack...">
+                        <button id="btn-send-chat" class="btn btn-primary btn-icon-only">
+                            <i data-lucide="send"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
